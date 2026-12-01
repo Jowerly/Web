@@ -7,18 +7,32 @@
   <title>Nosotros | SAYRI PERU</title>
   <link rel="stylesheet" href="styles/secondary.css">
   <link rel="stylesheet" href="styles/interactions.css">
+    <link rel="stylesheet" href="styles/paginas-sayri.css">
+  <link rel="stylesheet" href="styles/navegacion.css">
+  <link rel="stylesheet" href="styles/footer-sayri.css">
+  <script src="https://kit.fontawesome.com/433f21479a.js" crossorigin="anonymous" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="SAYRI PERU, ir a inicio">SAYRI <span>PERU</span></a>
-    <nav aria-label="Navegación principal">
-      <ul class="site-nav">
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="nosotros.html" aria-current="page">Nosotros</a></li>
-        <li><a href="recetas.html">Recetas</a></li>
-        <li><a href="videos.html">Experiencias</a></li>
-        <li><a href="contacto.html">Contacto</a></li>
+  <header class="sayri-header">
+    <nav class="sayri-nav" aria-label="Navegación principal">
+      <a class="sayri-brand" href="index.html">SAYRI <span>PERU</span></a>
+      <ul class="sayri-links">
+            <li><a href="index.html"><i class="bi bi-house-door" aria-hidden="true"></i>Inicio</a></li>
+            <li><a href="recetas.html"><i class="bi bi-cup-hot" aria-hidden="true"></i>Recetas</a></li>
+            <li><a href="blog.html"><i class="bi bi-journal-text" aria-hidden="true"></i>Blog</a></li>
+            
+          <li><a href="contacto.html"><i class="bi bi-envelope" aria-hidden="true"></i>Contacto</a></li>
       </ul>
+      <details class="sayri-mobile">
+        <summary aria-label="Abrir o cerrar menú">☰</summary>
+        <ul class="sayri-mobile-links">
+            <li><a href="index.html"><i class="bi bi-house-door" aria-hidden="true"></i>Inicio</a></li>
+            <li><a href="recetas.html"><i class="bi bi-cup-hot" aria-hidden="true"></i>Recetas</a></li>
+            <li><a href="blog.html"><i class="bi bi-journal-text" aria-hidden="true"></i>Blog</a></li>
+            
+          <li><a href="contacto.html"><i class="bi bi-envelope" aria-hidden="true"></i>Contacto</a></li>
+        </ul>
+      </details>
     </nav>
   </header>
   <main>
@@ -51,10 +65,15 @@
       </ol>
     </section>
   </main>
-  <footer class="site-footer">
-    <div><a class="brand" href="index.html">SAYRI <span>PERU</span></a><p>Proyecto académico de desarrollo web.</p></div>
-    <div><h2>Recibe novedades</h2><form class="footer-subscribe-form" action="#"><input type="email" aria-label="Correo electrónico" placeholder="tuemail@correo.com" required><button type="submit" aria-label="Suscribirse">→</button></form></div>
-  </footer>
+  <footer class="footer-sayri">
+      <div class="footer-content">
+        <div class="footer-col footer-brand"><div class="footer-logo">S</div><div class="footer-brand-text">SAYRI PERU<br><span>Café para compartir</span></div><div class="footer-social"><a href="https://www.facebook.com/" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a><a href="https://www.instagram.com/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="https://www.tiktok.com/" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a><a href="https://www.YouTube.com/" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a></div></div>
+        <div class="footer-col"><h2>Explora</h2><ul><li><a href="index.html"><i class="bi bi-house-door" aria-hidden="true"></i>Inicio</a></li><li><a href="recetas.html"><i class="bi bi-cup-hot" aria-hidden="true"></i>Recetas</a></li>
+            <li><a href="contacto.html"><i class="bi bi-envelope" aria-hidden="true"></i>Contacto</a></li></ul></div>
+        <div class="footer-col"><h2>Información</h2><ul><li>Política de privacidad</li><li>Política de cookies</li><li>Protección de datos</li><li>Proyecto académico</li></ul></div>
+        <div class="footer-col"><h2>Suscríbete</h2><p>Entérate de las novedades de SAYRI PERU.</p><form class="footer-subscribe-form" action="#"><input type="email" aria-label="Correo electrónico" placeholder="tuemail@correo.com" required><button type="submit" aria-label="Suscribirse">→</button></form></div>
+      </div>
+    </footer>
   <script src="scripts/app.js" defer></script>
 </body>
 </html>
