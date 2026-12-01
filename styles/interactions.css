@@ -14,6 +14,20 @@
   background: #fff0c6;
 }
 
+.form-status[data-type="error"] {
+  color: #7a1c1c;
+  background: #ffe4e2;
+}
+
+.footer-subscribe-form {
+  flex-wrap: wrap;
+}
+
+.footer-subscribe-form .form-status {
+  box-sizing: border-box;
+  flex: 0 0 100%;
+}
+
 .receta-card[role="button"] {
   cursor: pointer;
 }
@@ -24,13 +38,22 @@
 }
 
 .recipe-dialog {
-  width: min(470px, calc(100% - 32px));
-  padding: 32px;
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: min(520px, calc(100% - 32px));
+  max-width: calc(100% - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 36px;
+  overflow-y: auto;
   border: 0;
-  border-radius: 16px;
+  border-radius: 20px;
   color: #251b16;
   background: #fffaf2;
   box-shadow: 0 20px 70px rgba(0, 0, 0, 0.38);
+  font-family: inherit;
+  overflow-wrap: anywhere;
 }
 
 .recipe-dialog::backdrop {
@@ -51,9 +74,55 @@
   font-size: 2rem;
 }
 
+.recipe-dialog-image:not([hidden]) {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 320px;
+  margin: 16px auto;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
 .recipe-dialog-description,
 .recipe-dialog-note {
   line-height: 1.55;
+}
+
+.recipe-dialog-description {
+  margin: 0;
+  color: #59483c;
+}
+
+.recipe-preparation:not([hidden]) {
+  margin-top: 24px;
+  padding: 20px 22px;
+  border: 1px solid #ead9c1;
+  border-radius: 14px;
+  background: #f8eddd;
+}
+
+.recipe-preparation h3 {
+  margin: 0 0 10px;
+  color: #6e4124;
+  font-size: 1rem;
+}
+
+.recipe-preparation ul,
+.recipe-preparation ol {
+  margin: 0;
+  padding-left: 22px;
+  color: #3f3028;
+  line-height: 1.6;
+}
+
+.recipe-preparation ul + h3 {
+  margin-top: 20px;
+}
+
+.recipe-preparation li + li {
+  margin-top: 6px;
 }
 
 .recipe-dialog-note {
@@ -78,6 +147,10 @@
   line-height: 1;
 }
 
+.recipe-dialog-close:hover {
+  background: #6e4124;
+}
+
 .recipe-dialog-close:focus-visible,
 .footer-subscribe-form button:focus-visible,
 #boton:focus-visible {
@@ -87,6 +160,14 @@
 
 @media (max-width: 520px) {
   .recipe-dialog {
-    padding: 26px 20px;
+    padding: 28px 22px;
+  }
+
+  .recipe-dialog h2 {
+    font-size: 1.6rem;
+  }
+
+  .recipe-preparation:not([hidden]) {
+    padding: 16px;
   }
 }
