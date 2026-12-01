@@ -75,11 +75,13 @@
 
   function configureSubscriptions() {
     document.querySelectorAll('.footer-subscribe-form').forEach((form) => {
+      const email = form.querySelector('input[type="email"]');
+      if (!(email instanceof HTMLInputElement)) return;
+      email.required = true;
       form.addEventListener('submit', (event) => {
         event.preventDefault();
-        const email = form.querySelector('input[type="email"]');
-        if (!(email instanceof HTMLInputElement) || !email.checkValidity()) {
-          email?.reportValidity();
+        if (!email.checkValidity()) {
+          email.reportValidity();
           return;
         }
         const saved = storage.read('sayriSubscriptions');
@@ -89,9 +91,12 @@
           return;
         }
         saved.push({ email: normalizedEmail, createdAt: new Date().toISOString() });
-        storage.write('sayriSubscriptions', saved);
+        if (!storage.write('sayriSubscriptions', saved)) {
+          showStatus(form, 'No se pudo guardar el correo en este navegador. Inténtalo nuevamente.', 'error');
+          return;
+        }
         form.reset();
-        showStatus(form, '¡Gracias! Tu suscripción fue registrada en este navegador.');
+        showStatus(form, 'Correo guardado solo en este navegador. No recibirás novedades por correo.', 'success');
       });
     });
   }
@@ -104,11 +109,19 @@
       event.preventDefault();
       if (!form.reportValidity()) return;
       const data = Object.fromEntries(new FormData(form).entries());
+      for (const key of Object.keys(data)) data[key] = data[key].trim();
+      if (!data.nombre || !data.mensaje) {
+        showStatus(form, 'Escribe tu nombre y mensaje; no pueden contener solo espacios.', 'error');
+        return;
+      }
       const messages = storage.read('sayriMessages');
       messages.push({ ...data, createdAt: new Date().toISOString() });
-      storage.write('sayriMessages', messages);
+      if (!storage.write('sayriMessages', messages)) {
+        showStatus(form, 'No se pudo guardar el comentario en este navegador. Inténtalo nuevamente.', 'error');
+        return;
+      }
       form.reset();
-      showStatus(form, 'Mensaje enviado. Gracias por compartir tu idea con SAYRI PERU.');
+      showStatus(form, 'Comentario guardado en este navegador. No se ha enviado a SAYRI PERU.');
     });
   }
 
@@ -123,7 +136,9 @@
       <button class="recipe-dialog-close" type="button" aria-label="Cerrar detalle">×</button>
       <p class="recipe-dialog-eyebrow">Detalle de receta</p>
       <h2></h2>
+      <img class="recipe-dialog-image" alt="">
       <p class="recipe-dialog-description"></p>
+      <section class="recipe-preparation"><h3>Ingredientes</h3><ul></ul><h3>Preparación</h3><ol></ol></section>
       <p class="recipe-dialog-note">Consejo: adapta la cantidad de café y endulzante a tu gusto.</p>
     `;
     document.body.append(modal);
@@ -134,7 +149,30 @@
       const description = card.querySelector('.receta-info p')?.textContent?.trim() ?? 'Una propuesta para disfrutar tu café.';
       const tags = [...card.querySelectorAll('.tag')].map((tag) => tag.textContent?.trim()).filter(Boolean).join(' · ');
       modal.querySelector('h2').textContent = title;
+      const image = card.querySelector('img');
+      const modalImage = modal.querySelector('.recipe-dialog-image');
+      modalImage.hidden = !image;
+      if (image) {
+        modalImage.src = image.src;
+        modalImage.alt = image.alt || title;
+      } else {
+        modalImage.removeAttribute('src');
+        modalImage.alt = '';
+      }
       modal.querySelector('.recipe-dialog-description').textContent = `${description} ${tags ? `(${tags})` : ''}`;
+      const preparation = modal.querySelector('.recipe-preparation');
+      const ingredients = card.querySelector('.recipe-ingredients')?.textContent || '';
+      const steps = card.querySelector('.recipe-steps')?.textContent || '';
+      preparation.hidden = !ingredients && !steps;
+      for (const [selector, text] of [['ul', ingredients], ['ol', steps]]) {
+        const list = preparation.querySelector(selector);
+        list.replaceChildren();
+        text.split(String.fromCharCode(10)).map((line) => line.trim()).filter(Boolean).forEach((line) => {
+          const item = document.createElement('li');
+          item.textContent = line;
+          list.append(item);
+        });
+      }
       modal.showModal();
     };
 
@@ -195,6 +233,8 @@
             <h3>${escapeHTML(recipe.title)}</h3>
             <p>${escapeHTML(recipe.description)}</p>
           </div>
+          <span class="recipe-ingredients" hidden>${escapeHTML(recipe.ingredients || '')}</span>
+          <span class="recipe-steps" hidden>${escapeHTML(recipe.steps || '')}</span>
         </article>
       `;
     }
@@ -274,6 +314,8 @@
         saved.push({
           title: formData.get('title').trim(),
           description: formData.get('description').trim(),
+          ingredients: formData.get('ingredients').trim(),
+          steps: formData.get('steps').trim(),
           category: formData.get('category').trim(),
           time: formData.get('time').trim(),
           diff: 'Fácil',
