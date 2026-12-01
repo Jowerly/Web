@@ -10,24 +10,30 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Ancizar+Sans:ital,wght@0,400;0,600;0,700;1,700&display=swap" rel="stylesheet">
-<script src="https://kit.fontawesome.com/433f21479a.js" crossorigin="anonymous"></script></head>
+<script src="https://kit.fontawesome.com/433f21479a.js" crossorigin="anonymous"></script>  <link rel="stylesheet" href="styles/navegacion.css">
+  <link rel="stylesheet" href="styles/footer-sayri.css">
+</head>
 <body>
-  <header class="encabezado">
-    <nav class="menu" aria-label="Navegación principal">
-      <ul class="list_menu">
-        <li class="marca"><a href="index.html">SAYRI <span>PERU</span></a></li>
-        <li class="list_item"><a href="index.html" aria-current="page"><i class="fa-solid fa-house"></i>Inicio</a></li>
-        <li class="list_item"><a href="recetas.html"><i class="fa-solid fa-mug-hot"></i>Recetas</a></li>
-        <li class="list_item"><a href="contacto.html"><i class="fa-solid fa-envelope"></i>Contacto</a></li>
+  <header class="sayri-header">
+    <nav class="sayri-nav" aria-label="Navegación principal">
+      <a class="sayri-brand" href="index.html">SAYRI <span>PERU</span></a>
+      <ul class="sayri-links">
+            <li><a href="index.html" aria-current="page"><i class="bi bi-house-door" aria-hidden="true"></i>Inicio</a></li>
+            <li><a href="recetas.html"><i class="bi bi-cup-hot" aria-hidden="true"></i>Recetas</a></li>
+            <li><a href="blog.html"><i class="bi bi-journal-text" aria-hidden="true"></i>Blog</a></li>
+            
+          <li><a href="contacto.html"><i class="bi bi-envelope" aria-hidden="true"></i>Contacto</a></li>
       </ul>
-      <input class="menu-toggle" type="checkbox" id="menu-movil-toggle" aria-label="Abrir o cerrar el menú">
-      <label class="menu-toggle-button" for="menu-movil-toggle" aria-expanded="false"><span class="menu-icono" aria-hidden="true">☰</span></label>
-      <label class="menu-overlay" for="menu-movil-toggle" aria-hidden="true"></label>
-      <ul class="menu-movil-lista">
-        <li class="list_item"><a href="index.html" aria-current="page"><i class="fa-solid fa-house"></i>Inicio</a></li>
-        <li class="list_item"><a href="recetas.html"><i class="fa-solid fa-mug-hot"></i>Recetas</a></li>
-        <li class="list_item"><a href="contacto.html"><i class="fa-solid fa-envelope"></i>Contacto</a></li>
-      </ul>
+      <details class="sayri-mobile">
+        <summary aria-label="Abrir o cerrar menú">☰</summary>
+        <ul class="sayri-mobile-links">
+            <li><a href="index.html" aria-current="page"><i class="bi bi-house-door" aria-hidden="true"></i>Inicio</a></li>
+            <li><a href="recetas.html"><i class="bi bi-cup-hot" aria-hidden="true"></i>Recetas</a></li>
+            <li><a href="blog.html"><i class="bi bi-journal-text" aria-hidden="true"></i>Blog</a></li>
+            
+          <li><a href="contacto.html"><i class="bi bi-envelope" aria-hidden="true"></i>Contacto</a></li>
+        </ul>
+      </details>
     </nav>
   </header>
 
@@ -122,7 +128,8 @@
   <footer class="footer-sayri">
     <div class="footer-content">
       <div class="footer-col footer-brand"><div class="footer-logo">S</div><div class="footer-brand-text">SAYRI PERU<br><span>Café para compartir</span></div><div class="footer-social"><a href="https://www.facebook.com/" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a><a href="https://www.instagram.com/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="https://www.tiktok.com/" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a><a href="https://www.YouTube.com/" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a></div></div>
-      <div class="footer-col"><h2>Explora</h2><ul><li><a href="index.html">Inicio</a></li><li><a href="recetas.html">Recetas</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
+      <div class="footer-col"><h2>Explora</h2><ul><li><a href="index.html"><i class="bi bi-house-door" aria-hidden="true"></i>Inicio</a></li><li><a href="recetas.html"><i class="bi bi-cup-hot" aria-hidden="true"></i>Recetas</a></li>
+          <li><a href="contacto.html"><i class="bi bi-envelope" aria-hidden="true"></i>Contacto</a></li></ul></div>
       <div class="footer-col"><h2>Información</h2><ul><li>Política de privacidad</li><li>Política de cookies</li><li>Protección de datos</li><li>Proyecto académico</li></ul></div>
       <div class="footer-col"><h2>Suscríbete</h2><p>Entérate de las novedades de SAYRI PERU.</p><form class="footer-subscribe-form" action="#"><input type="email" aria-label="Correo electrónico" placeholder="tuemail@correo.com" required><button type="submit" aria-label="Suscribirse">→</button></form></div>
     </div>
